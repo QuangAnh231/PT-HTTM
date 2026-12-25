@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>DigitLab</title>
+<style>body{background:#edf4f6;font:18px Arial;color:#143450;margin:5% auto;width:780px}main{background:white;border-radius:24px;padding:36px}section{display:flex;gap:40px;align-items:center}canvas{image-rendering:pixelated;border-radius:8px}button,input{font:inherit;padding:10px;border:1px solid #abc;border-radius:8px}button{background:#006e70;color:white;cursor:pointer}b{color:#007777}h1{margin-top:0}p{line-height:1.6}</style>
+<script src=data.js></script><main><h1>DigitLab · Nhóm 18</h1>Đào Quang Anh · K24DTCN358<p>Mẫu kiểm thử (0–359) <input type=number min=0 max=359 id=idx value=51> <button onclick="show()">Nhận dạng</button> <button onclick="idx.value=(+idx.value+1)%360;show()">Mẫu tiếp</button></p><section><div id=pic></div><div id=result></div></section></main>
+<script>
+function img(x,w){let e=document.createElement('canvas');e.width=e.height=8;e.style.width=w+'px';let ctx=e.getContext('2d');x.forEach((v,i)=>{ctx.fillStyle='rgb('+[v*15,v*15,v*15]+')';ctx.fillRect(i%8,i>>3,1,1)});return '<img style="image-rendering:pixelated;width:'+w+'px" src="'+e.toDataURL()+'">'}
+function predict(x){let n=X.map((a,i)=>[a.reduce((s,v,j)=>s+(v-x[j])**2,0),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]),votes=Array(10).fill(0);n.forEach(i=>votes[Y[i]]++);return [votes.indexOf(Math.max(...votes)),n]}
+function show(){let i=idx.valueAsNumber;if(!T[i]){pic.innerHTML='';result.innerHTML='Nhập số nguyên từ 0 đến 359.';return}let [p,n]=predict(T[i]);pic.innerHTML=img(T[i],208);result.innerHTML='<h2>Dự đoán '+p+' · Nhãn gốc '+L[i]+'</h2><b>'+(p===L[i]?'Đúng':'Sai · Cần xem lại')+'</b><p>Ba ảnh gần nhất trong tập huấn luyện</p>'+n.map(j=>img(X[j],64)+' '+Y[j]).join(' &nbsp; ')}
+show()
+</script>
